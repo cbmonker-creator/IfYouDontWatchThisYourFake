@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise!</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+</head>
+<body>
+
+<!-- Replace 'jeffscare.mp4' with your video filename -->
+<video id="scareVideo" src="jeffscare.mp4"></video>
+
+<script>
+  const video = document.getElementById('scareVideo');
+
+  // Try to autoplay video as soon as page loads
+  window.addEventListener('load', () => {
+    video.play().catch(() => {
+      // If autoplay fails (browser blocked it), wait for any click
+      document.body.addEventListener('click', () => {
+        video.play();
+        enterFullscreen();
+      }, { once: true });
+    });
+    enterFullscreen();
+  });
+
+  function enterFullscreen() {
+    if (video.requestFullscreen) {
+      video.requestFullscreen();
+    } else if (video.webkitRequestFullscreen) { // Safari
+      video.webkitRequestFullscreen();
+    } else if (video.msRequestFullscreen) { // IE11
+      video.msRequestFullscreen();
+    }
+  }
+</script>
+
+</body>
+</html>
